@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Build directories
+build/
+*.zip
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Microsoft Office temp files
+~$*
+
+# Terraform state (contains AWS account IDs and resource ARNs)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Terraform variables (may contain account-specific values)
+# Keep terraform.tfvars.example as a template
+terraform.tfvars
+*.auto.tfvars
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# uv
+uv.lock
+
+# Secrets and credentials (belt and suspenders)
+*.pem
+*.key
+.env
+.env.*
+credentials*
+secrets*

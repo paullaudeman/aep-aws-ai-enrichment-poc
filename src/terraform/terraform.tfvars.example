@@ -1,0 +1,21 @@
+# Copy this file to terraform.tfvars and update with your values
+# DO NOT commit terraform.tfvars to version control
+
+input_bucket_name     = "aep-ai-poc-landing-YOUR_ACCOUNT_ID"
+processed_bucket_name = "aep-ai-poc-processed-YOUR_ACCOUNT_ID"
+
+# S3 Claim-Check: both reference the processed bucket
+ref_bucket_name    = "aep-ai-poc-processed-YOUR_ACCOUNT_ID"
+output_bucket_name = "aep-ai-poc-processed-YOUR_ACCOUNT_ID"
+
+project_tag = "aep-poc"
+
+# Model selection: choose one of the following configurations
+
+# Option 1: IBM Granite (cost-optimised)
+model_backend = "granite"
+model_id      = "ibm.granite-3-8b-instruct-v1:0"
+
+# Option 2: Anthropic Claude Haiku (balanced accuracy/cost)
+# model_backend = "claude"
+# model_id      = "anthropic.claude-3-haiku-20240307-v1:0"

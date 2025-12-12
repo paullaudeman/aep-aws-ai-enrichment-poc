@@ -1,0 +1,6 @@
+customer_id,account_id,meter_id,service_address_line1,service_city,service_state,service_postal_code,premise_type,avg_monthly_usage_kwh,last_meter_read_kwh,outage_count_12m,solar_enrollment_flag,marketing_opt_in,contact_email,contact_phone,created_date,last_outage_date
+CUST001,ACC1001,MTR9001,123 Palm Way,Miami,FL,33101,Residential,740,815,1,false,true,cust001@example.com,3055550011,2025-01-10,2025-05-08
+CUST002,ACC1002,MTR9002,455 Ocean Blvd,Jacksonville,FL,32201,Residential,520,488,0,true,true,cust002@example.com,9045550022,2024-11-18,
+CUST003,ACC1003,MTR9003,78 Citrus Road,Tampa,FL,33601,Commercial,2300,2410,3,false,false,cust003@example.com,8135550033,2024-09-05,2025-04-01
+CUST004,ACC1004,MTR9004,900 River St,Orlando,FL,32801,Residential,680,715,2,false,true,cust004@example.com,4075550044,2025-02-14,2025-03-09
+CUST005,ACC1005,MTR9005,33 Sunset Ave,Ft. Lauderdale,FL,33301,Residential,910,992,0,true,false,cust005@example.com,9545550055,2024-12-29,

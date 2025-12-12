@@ -26,6 +26,8 @@ With structured data alone? SQL wins. Add customer notes, call transcripts, supp
 
 ## Architecture
 
+![Architecture Diagram](docs/architecture.svg)
+
 ```
 S3 Landing (CSV)
        │

@@ -119,17 +119,30 @@ aws logs tail /aws/lambda/aep_poc_lambda_persist --follow
 
 ## Model Selection
 
-| Model | Monthly Cost (1M records) | Accuracy | Best For |
-|-------|--------------------------|----------|----------|
-| **Granite 8B** | $1,700 | 85-87% | Ultra-cost-optimised |
-| **Granite 13B** | $3,400 | 88-90% | Best cost/accuracy balance |
-| **Claude Haiku** | $6,750 | 92-94% | Accuracy-focused |
-| **Claude Sonnet** | $81,000 | 95-96% | Highest accuracy |
+Per-token pricing on AWS Bedrock (current as of May 2026 ~ verify in the Bedrock console for your region):
+
+| Model | Input ($/1M tok) | Output ($/1M tok) | Accuracy | Best For |
+|-------|------------------|-------------------|----------|----------|
+| **Granite 3 8B** | $0.03 | $0.20 | 85-87% | Ultra-cost-optimised |
+| **Granite 3 13B** | ~$0.10 | ~$0.40 | 88-90% | Best cost/accuracy balance |
+| **Claude Haiku 4.5** | $1.00 | $5.00 | 92-94% | Accuracy-focused, low latency |
+| **Claude Sonnet 4.6** | $3.00 | $15.00 | 95-96% | Highest accuracy at scale |
+| **Claude Opus 4.7** | $5.00 | $25.00 | 96-97% | Reasoning-heavy enrichment |
+
+> **Cost lever:** Bedrock supports prompt caching for Claude models, cutting input cost by up to 90% on repeated system prompts and few-shot examples ~ the dominant input pattern in this pipeline. Batch API gives a flat 50% discount when latency isn't critical.
+
+> **Per-record monthly estimates** (Granite 8B: $1,700 · Granite 13B: $3,400 · Claude Haiku: $6,750 · Claude Sonnet: $81,000 at 1M records) come from the [original cost analysis in the LinkedIn article](https://www.linkedin.com/pulse/when-gen-ai-justifies-150x-cost-paul-laudeman--aaucc/) and assume a representative token budget per record. Re-derive against your own workload.
 
 Switch models via environment variable:
 ```bash
-MODEL_BACKEND=granite  # or "claude"
+# IBM Granite (cost-optimised path)
+MODEL_BACKEND=granite
 MODEL_ID=ibm.granite-3-8b-instruct-v1:0
+
+# Claude on Bedrock (accuracy path)
+MODEL_BACKEND=claude
+MODEL_ID=anthropic.claude-haiku-4-5-20251001-v1:0
+# or claude-sonnet-4-6, claude-opus-4-7 ~ check Bedrock for the regional inference profile ID
 ```
 
 ---

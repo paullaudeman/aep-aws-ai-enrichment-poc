@@ -1,6 +1,6 @@
 # AI Decision Framework: When Does 150x Cost = 150x Value? 🦊
 
-> *In der Beschränkung zeigt sich erst der Meister.* (The master reveals himself through constraint.) — Goethe
+> *In der Beschränkung zeigt sich erst der Meister.* (The master reveals himself through constraint.) ~ Goethe
 
 **Purpose:** Provide a quantitative framework to determine when AI enrichment justifies 20-150x cost premium over SQL
 

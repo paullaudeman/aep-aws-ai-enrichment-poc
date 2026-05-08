@@ -2,9 +2,9 @@
 
 **When does Gen AI justify 150x the cost of SQL?**
 
-This POC demonstrates an event-driven AWS pipeline that enriches Adobe Experience Platform (AEP) customer data using AWS Bedrock (Claude/Granite models). More importantly, it documents **when AI enrichment makes economic sense** — and when traditional ETL wins.
+This POC demonstrates an event-driven AWS pipeline that enriches Adobe Experience Platform (AEP) customer data using AWS Bedrock (Claude/Granite models). More importantly, it documents **when AI enrichment makes economic sense** ~ and when traditional ETL wins.
 
-> *Wer billig kauft, kauft zweimal.* (Buy cheap, buy twice.) — But sometimes SQL is just the right tool.
+> *Wer billig kauft, kauft zweimal.* (Buy cheap, buy twice.) ~ But sometimes SQL is just the right tool.
 
 > **Related:** [LinkedIn article on this POC](https://www.linkedin.com/pulse/when-gen-ai-justifies-150x-cost-paul-laudeman--aaucc/)
 
@@ -14,13 +14,13 @@ This POC demonstrates an event-driven AWS pipeline that enriches Adobe Experienc
 
 AI enrichment costs 20-150x more than SQL transformations. The business case only works when:
 
-1. **SQL literally cannot do it** — unstructured text analysis (sentiment, intent, churn signals)
-2. **It triggers high-value actions** — retention campaigns, fraud investigations, personalised offers
-3. **Action value > 10x AI cost** — the economics must compound
+1. **SQL literally cannot do it** ~ unstructured text analysis (sentiment, intent, churn signals)
+2. **It triggers high-value actions** ~ retention campaigns, fraud investigations, personalised offers
+3. **Action value > 10x AI cost** ~ the economics must compound
 
 With structured data alone? SQL wins. Add customer notes, call transcripts, support tickets? AI delivers 1,500x-2,500x ROI.
 
-*Der Teufel steckt im Detail.* (The devil is in the details.) — And the details are in unstructured text.
+*Der Teufel steckt im Detail.* (The devil is in the details.) ~ And the details are in unstructured text.
 
 ---
 
@@ -54,9 +54,9 @@ S3 Landing (CSV)
 ```
 
 **Key Patterns:**
-- **Claim-check pattern** — S3 for payloads, EventBridge for lightweight references (256KB limit)
-- **Model flexibility** — Switch between Claude (accuracy) and Granite (cost) via environment variable
-- **Retry logic** — Exponential backoff for Bedrock 429s
+- **Claim-check pattern** ~ S3 for payloads, EventBridge for lightweight references (256KB limit)
+- **Model flexibility** ~ Switch between Claude (accuracy) and Granite (cost) via environment variable
+- **Retry logic** ~ Exponential backoff for Bedrock 429s
 
 ---
 
@@ -164,8 +164,8 @@ See [docs/AI_DECISION_FRAMEWORK.md](docs/AI_DECISION_FRAMEWORK.md) for the compl
 
 ## Documentation
 
-- **[Design Document](docs/DESIGN_DOCUMENT.md)** — Full architecture, cost analysis, implementation details
-- **[AI Decision Framework](docs/AI_DECISION_FRAMEWORK.md)** — When AI is worth 150x the cost
+- **[Design Document](docs/DESIGN_DOCUMENT.md)** ~ Full architecture, cost analysis, implementation details
+- **[AI Decision Framework](docs/AI_DECISION_FRAMEWORK.md)** ~ When AI is worth 150x the cost
 
 ---
 
@@ -181,7 +181,7 @@ See [docs/AI_DECISION_FRAMEWORK.md](docs/AI_DECISION_FRAMEWORK.md) for the compl
 
 ## Author
 
-Paul Laudeman — Principal AWS/Adobe Architect 🦊
+Paul Laudeman ~ Principal AWS/Adobe Architect 🦊
 
 *Übung macht den Meister.* (Practice makes the master.)
 
@@ -189,4 +189,4 @@ Paul Laudeman — Principal AWS/Adobe Architect 🦊
 
 ## License
 
-MIT License — see [LICENSE](LICENSE)
+MIT License ~ see [LICENSE](LICENSE)

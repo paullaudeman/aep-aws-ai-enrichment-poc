@@ -5,7 +5,7 @@
 **Status:** POC with Critical Analysis & Path Forward
 **Author:** Paul Laudeman (Principal AWS/Adobe Architect)
 
-> *Erst wägen, dann wagen.* (First weigh, then dare.) — This document is as much about knowing when *not* to use AI as when to use it.
+> *Erst wägen, dann wagen.* (First weigh, then dare.) ~ This document is as much about knowing when *not* to use AI as when to use it.
 
 ---
 
@@ -2071,4 +2071,4 @@ CUST001,Alice,Smith,815,-87.23,3,false,"Called 11/15 very upset about 3rd outage
 
 ---
 
-*Weniger ist mehr.* (Less is more.) — The real discipline isn't adding AI. It's knowing exactly where not to. 🦊
+*Weniger ist mehr.* (Less is more.) ~ The real discipline isn't adding AI. It's knowing exactly where not to. 🦊

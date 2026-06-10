@@ -1,6 +1,6 @@
 import os
 import json
-import uuid
+from datetime import datetime, timezone
 from typing import List, Dict, Any
 
 import boto3
@@ -76,13 +76,18 @@ def _call_claude(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     )
 
     model_id = os.environ["MODEL_ID"]
+    # Anthropic models on Bedrock use the messages API schema,
+    # not the Titan-style inputText/outputText contract.
     payload = {
-        "inputText": prompt
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 4096,
+        "messages": [{"role": "user", "content": prompt}],
     }
 
     response, elapsed = _invoke_bedrock_with_retry(model_id, payload)
     data = json.loads(response["body"].read())
-    output_text = data.get("outputText") or str(data)
+    content = data.get("content") or []
+    output_text = content[0].get("text", "") if content else str(data)
     print(f"DEBUG: Claude response length: {len(output_text)} characters.")
     print(f"Claude call took {elapsed:.3f}s using model {model_id}")
 
@@ -104,7 +109,7 @@ def _call_claude(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             r["ai_summary"] = "Enrichment failed"
             r["risk_score"] = None
             r["intent_label"] = None
-            r["ai_timestamp"] = uuid.uuid4().hex
+            r["ai_timestamp"] = datetime.now(timezone.utc).isoformat()
             enriched.append(r)
 
     print(f"DEBUG: Claude finished processing {len(enriched)} records.")
@@ -159,7 +164,7 @@ def _call_granite(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             r["ai_summary"] = "Enrichment failed"
             r["risk_score"] = None
             r["intent_label"] = None
-            r["ai_timestamp"] = uuid.uuid4().hex
+            r["ai_timestamp"] = datetime.now(timezone.utc).isoformat()
             enriched.append(r)
 
     print(f"DEBUG: Granite finished processing {len(enriched)} records.")

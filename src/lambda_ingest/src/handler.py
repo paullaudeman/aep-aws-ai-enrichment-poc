@@ -15,8 +15,7 @@ BATCH_SIZE       = int(os.environ.get("BATCH_SIZE", "1000"))
 REF_BUCKET       = os.environ["REF_BUCKET"]
 
 def _normalize_row(raw: Dict[str, Any], row_index: int, file_id: str):
-    # Keep your existing normalization logic here OR a simple passthrough for now.
-    # To keep this file clean and functional, use a minimal implementation:
+    # Minimal normalisation: trim whitespace and attach a correlation id.
     normalized = {k: (v or "").strip() for k, v in raw.items()}
     normalized["correlation_id"] = f"{file_id}:{row_index}"
     return normalized, []

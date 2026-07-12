@@ -1,4 +1,4 @@
-# AEP + AWS AI Enrichment Pipeline 🦊
+# AEP + AWS AI Enrichment Pipeline
 
 **When does Gen AI justify 150x the cost of SQL?**
 
